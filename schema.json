@@ -1,0 +1,134 @@
+{
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/Root",
+    "definitions": {
+        "Root": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "version": {
+                    "type": "string",
+                    "format": "integer",
+                    "minLength": 10,
+		    "maxLength": 10
+                },
+                "hpk_codes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/HpkCode"
+                    }
+                }
+            },
+            "required": [
+                "hpk_codes",
+                "version"
+            ],
+            "title": "Root"
+        },
+        "HpkCode": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "hpk_code": {
+                    "type": "string",
+                    "format": "integer"
+                },
+                "product_name": {
+                    "$ref": "#/definitions/ProductName"
+                },
+                "lot_number": {
+                    "type": "string"
+                },
+                "entry_date": {
+                    "type": "string",
+                    "format": "date"
+                },
+                "expiration_date": {
+                    "type": "string",
+                    "format": "date"
+                },
+                "vp": {
+                    "$ref": "#/definitions/VpUnion"
+                },
+                "mp": {
+                    "$ref": "#/definitions/Mp"
+                },
+                "ma": {
+                    "$ref": "#/definitions/Ma"
+                },
+                "total_doses": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "entry_date",
+                "expiration_date",
+                "hpk_code",
+                "lot_number",
+                "ma",
+                "mp",
+                "product_name",
+                "total_doses",
+                "vp"
+            ],
+            "title": "HpkCode"
+        },
+        "VpUnion": {
+            "anyOf": [
+                {
+                    "$ref": "#/definitions/VpEnum"
+                },
+                {
+                    "type": "string",
+                    "format": "integer"
+                }
+            ],
+            "title": "VpUnion"
+        },
+        "Ma": {
+            "type": "string",
+            "enum": [
+                "ORG-100030215",
+                "ORG-100031184",
+                "ORG-100001699",
+                "ORG-100001417",
+                "NL:AKS"
+            ],
+            "title": "Ma"
+        },
+        "Mp": {
+            "type": "string",
+            "enum": [
+                "EU/1/20/1528",
+                "EU/1/20/1507",
+                "EU/1/21/1529",
+                "EU/1/20/1525",
+                "NL:AKS-452-VB",
+                "NL:AKS-452-HB"
+            ],
+            "title": "Mp"
+        },
+        "ProductName": {
+            "type": "string",
+            "enum": [
+                "COVID-19 VACCIN ASTRAZENECA INJVLST",
+                "COVID-19 VACCIN JANSSEN INJVLST 0,5ML",
+                "COVID-19 VACCIN MODERNA INJVLST 0,25ML",
+                "COVID-19 VACCIN MODERNA INJVLST 0,5ML",
+                "COVID-19 VACCIN PFIZER INJVLST 0,3ML",
+                "COVID-19 VACCIN PFIZER INJVLST 0,2ML",
+                "COVID-19 TRIAL VACCIN AKS-452 INJVLST 0,5ML SC VB",
+                "COVID-19 TRIAL VACCIN AKS-452 INJVLST 0,5ML SC HB",
+                "COVID-19 TRIAL VACCIN JANSSEN INJVLST 0,5ML HB"
+            ],
+            "title": "ProductName"
+        },
+        "VpEnum": {
+            "type": "string",
+            "enum": [
+                "J07BX03"
+            ],
+            "title": "VpEnum"
+        }
+    }
+}
